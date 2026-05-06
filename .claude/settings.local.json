@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//root/.claude/skills/**)",
+      "Read(//root/.config/Claude/**)",
+      "Read(//root/.claude/**)",
+      "Bash(cp *)",
+      "Read(//root/.config/ima/**)",
+      "Bash(IMA_OPENAPI_CLIENTID=\"5724522842955fb2bf933812d621bfbc\" IMA_OPENAPI_APIKEY=\"q8bVCse5FrAT54/YjHIMV0q3XFZ9SzaGt2cePyhvIOYImOWf7XNL+STTBmMHiTgOQNG9xPybdg==\" node ima_api.cjs \"openapi/wiki/v1/search_knowledge_base\" '{\"query\": \"\", \"cursor\": \"\", \"limit\": 20}')",
+      "Bash(apt update *)",
+      "Bash(apt install *)",
+      "Bash(docker exec mysql-test *)"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# 无 Python 依赖，仅需系统工具
+# sshpass 和 rsync 需要通过系统包管理器安装
+
+# 安装命令:
+# apt update && apt install -y sshpass rsync python3
