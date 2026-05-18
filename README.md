@@ -22,21 +22,21 @@ python3 sync_both.py \
 
 ## 示例
 
-同步到 B 服务器 (101.96.214.160):
+同步到 B 服务器 (101.96.214.16):
 ```bash
 python3 sync_both.py \
   --local-dir /root/.claude \
-  --remote-ip 101.96.214.160 \
+  --remote-ip 101.96.214.16 \
   --remote-user root \
   --remote-pass "你的B服务器密码" \
   --remote-dir /root/.claude
 ```
 
-同步到 A 服务器 (39.104.23.13):
+同步到 A 服务器 (39.104.23.1):
 ```bash
 python3 sync_both.py \
   --local-dir /root/.claude \
-  --remote-ip 39.104.23.13 \
+  --remote-ip 39.104.23.1 \
   --remote-user root \
   --remote-pass "你的A服务器密码" \
   --remote-dir /root/.claude
