@@ -3,7 +3,7 @@ import sys
 import argparse
 import time
 
-def rsync_sync(src, dst, host, user, password, remote_dir):
+def rsync_sync(src, dst, password):
     """
     使用 rsync + sshpass 同步文件，支持密码认证
     """
@@ -11,12 +11,12 @@ def rsync_sync(src, dst, host, user, password, remote_dir):
         "sshpass", "-p", password,
         "rsync", "-avz", "--delete",
         "-e", "ssh -o StrictHostKeyChecking=no",
-        f"{src}",
-        f"{user}@{host}:{remote_dir}"
+        src,
+        dst
     ]
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
-        print(f"✅ 同步成功: {src} -> {host}:{remote_dir}")
+        print(f"✅ 同步成功: {src} -> {dst}")
     except Exception as e:
         print(f"❌ 同步失败: {e}")
 
@@ -50,10 +50,10 @@ def main():
 
     while True:
         # 1. 本地 → 远程
-        rsync_sync(local_dir, remote_dir, remote_ip, remote_user, remote_pass, remote_dir)
+        rsync_sync(local_dir, f"{remote_user}@{remote_ip}:{remote_dir}", remote_pass)
 
         # 2. 远程 → 本地
-        rsync_sync(f"{remote_user}@{remote_ip}:{remote_dir}", local_dir, remote_ip, remote_user, remote_pass, local_dir)
+        rsync_sync(f"{remote_user}@{remote_ip}:{remote_dir}", local_dir, remote_pass)
 
         if interval <= 0:
             break
